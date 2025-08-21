@@ -1,0 +1,103 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom right, #ff79c6, #8b5cd6);
+  color: white;
+  overflow-x: hidden;
+  position: relative;
+}
+
+header {
+  background-color: rgba(0,0,0,0.3);
+  padding: 1em;
+  text-align: center;
+  font-size: 2.5em;
+  user-select: none;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 1em;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 1em;
+  user-select: none;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.5em 1em;
+  border-radius: 8px;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+nav a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.section {
+  display: none;
+  padding: 2em;
+  text-align: center;
+  font-size: 1.8em;
+  min-height: 60vh;
+  position: relative;
+  z-index: 1;
+}
+
+.section.active {
+  display: block;
+}
+
+iframe {
+  width: 100%;
+  max-width: 560px;
+  height: 315px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 2em;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Стили для анимированных сердечек */
+.heart {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  background-color: #ff5ca1;
+  transform: rotate(45deg);
+  animation: floatUp 1s ease-out forwards;
+  z-index: 9999;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff5ca1;
+  border-radius: 50%;
+}
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+.heart::after {
+  top: 0;
+  left: -10px;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(45deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) rotate(45deg) scale(1.5);
+  }
+}
